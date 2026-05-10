@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUEL — Your Health & Nutrition Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0e;
+  --surface: #181817;
+  --surface2: #222220;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0ede8;
+  --muted: #888880;
+  --faint: #555550;
+  --accent: #c8f060;
+  --accent2: #60c8f0;
+  --accent3: #f0a060;
+  --danger: #f06060;
+  --success: #60d090;
+  --warn: #f0c060;
+  --r: 10px;
+  --rs: 6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(15,15,14,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;height:52px;padding:0 1.5rem}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--accent);margin-right:1.5rem;flex-shrink:0}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{padding:6px 14px;border-radius:var(--rs);border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.nav-btn:hover{color:var(--text);background:var(--surface2)}
+.nav-btn.active{color:var(--accent);background:rgba(200,240,96,.1)}
+
+/* HERO */
+.hero{padding:3rem 1.5rem 1.5rem;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:.75rem}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,6rem);line-height:.92;letter-spacing:1px;margin-bottom:1rem}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-size:14px;color:var(--muted);max-width:540px;line-height:1.75}
+
+/* SECTION */
+.section{padding:1.5rem 1.5rem 2rem;max-width:900px;margin:0 auto}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:.25rem}
+.section-head h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px}
+.section-head::after{content:'';flex:1;height:1px;background:var(--border2)}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:1.25rem}
+
+/* TABS */
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab-btn{padding:5px 13px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tab-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:9px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;transition:border-color .15s}
+.card:hover{border-color:var(--border2)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.card-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
+.cpill{font-size:10px;padding:2px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.c-free,.c-cheap{background:rgba(96,208,144,.14);color:var(--success)}
+.c-mid{background:rgba(240,192,96,.14);color:var(--warn)}
+.c-pricey{background:rgba(240,96,96,.14);color:var(--danger)}
+.card-store{font-size:10px;color:var(--faint);margin-bottom:5px;font-family:'DM Mono',monospace}
+.card-desc{font-size:12px;color:#909088;line-height:1.55;margin-bottom:7px}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:10px;padding:1px 6px;border-radius:20px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.tag.ht{background:rgba(96,208,144,.1);color:var(--success);border-color:rgba(96,208,144,.2)}
+
+/* MEAL CARDS */
+.meal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;transition:border-color .15s}
+.meal-card:hover{border-color:var(--border2)}
+.meal-card.isnew{border-color:rgba(96,208,144,.22)}
+.meal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.meal-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
+.mbadges{display:flex;gap:3px;flex-wrap:wrap;flex-shrink:0}
+.mb{font-size:10px;padding:2px 7px;border-radius:20px}
+.mb-freeze{background:rgba(96,200,240,.14);color:var(--accent2)}
+.mb-bulk{background:rgba(96,208,144,.14);color:var(--success)}
+.mb-post{background:rgba(240,96,96,.14);color:var(--danger)}
+.mb-pre{background:rgba(200,240,96,.14);color:var(--accent)}
+.mb-weekly{background:rgba(240,160,96,.14);color:var(--accent3)}
+.mb-new{background:rgba(96,208,144,.2);color:var(--success);font-weight:500}
+.meal-desc{font-size:12px;color:#909088;line-height:1.55;margin-bottom:5px}
+.meal-ing{font-size:11px;color:var(--muted);margin-bottom:6px;line-height:1.6}
+.meal-ing b{color:#909088;font-weight:500}
+.meal-tip{font-size:11px;color:var(--accent);background:rgba(200,240,96,.06);border-left:2px solid rgba(200,240,96,.5);padding:5px 8px;border-radius:0 var(--rs) var(--rs) 0}
+
+/* SUB DIVIDER */
+.sdiv{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 0 5px;border-bottom:1px solid var(--border);margin-bottom:8px;display:flex;justify-content:space-between}
+.sdiv+.sdiv{margin-top:.75rem}
+
+/* SHOPPING */
+.bstrip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:9px 13px;flex:1;min-width:105px}
+.bc-l{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:1px}
+.bc-v{font-size:19px;font-weight:500;color:var(--text)}
+.prog-wrap{margin-bottom:1rem}
+.prog-lbls{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;font-family:'DM Mono',monospace}
+.prog-track{height:3px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.prog-bar{height:100%;border-radius:2px;background:var(--accent);transition:width .3s}
+.prog-bar.warn{background:var(--warn)}
+.prog-bar.over{background:var(--danger)}
+.shopctrl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.75rem;align-items:center}
+.sf{padding:5px 12px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.sf:hover{border-color:var(--accent);color:var(--accent)}
+.sf.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500}
+.clrbtn{margin-left:auto;padding:5px 12px;border-radius:var(--rs);border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.clrbtn:hover{border-color:var(--border2);color:var(--text)}
+.scat{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:9px 0 4px;border-bottom:1px solid var(--border);margin-bottom:1px;display:flex;justify-content:space-between}
+.srow{display:flex;align-items:center;gap:7px;padding:6px 2px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:4px;transition:background .1s}
+.srow:last-child{border-bottom:none}
+.srow:hover{background:var(--surface2)}
+.schk{width:14px;height:14px;border-radius:3px;border:1px solid var(--border2);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.schk.done{background:var(--accent);border-color:var(--accent)}
+.schk.done::after{content:'';display:block;width:4px;height:7px;border:1.5px solid var(--bg);border-top:none;border-left:none;transform:rotate(45deg) translate(-1px,-1px)}
+.sname{flex:1;font-size:13px;color:var(--text);transition:all .15s}
+.sname.done{text-decoration:line-through;color:var(--faint)}
+.sstag{font-size:10px;padding:1px 6px;border-radius:20px;flex-shrink:0}
+.ss-a{background:rgba(96,208,144,.1);color:var(--success)}
+.ss-c{background:rgba(240,96,96,.1);color:var(--danger)}
+.ss-n{background:var(--surface2);color:var(--muted)}
+.ss-w{background:rgba(96,200,240,.1);color:var(--accent2)}
+.sqty{font-size:11px;color:var(--muted);min-width:85px;text-align:right;font-family:'DM Mono',monospace}
+.scost{font-size:11px;color:var(--faint);min-width:32px;text-align:right;font-family:'DM Mono',monospace}
+.snote{font-size:10px;color:rgba(200,240,96,.55);padding:0 0 3px 21px}
+.pnote{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:10px 13px;margin-bottom:.75rem;line-height:1.65}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.5rem;max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ft{font-size:11px;color:var(--faint)}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:rgba(200,240,96,.25)}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">FUEL</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="navTo('foods',this)">Foods</button>
+    <button class="nav-btn" onclick="navTo('meals',this)">Meals</button>
+    <button class="nav-btn" onclick="navTo('shopping',this)">Shopping</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Personal nutrition system — age 20 · active · hunter · Melbourne</div>
+  <h1 class="hero-title">EAT TO<br><span>PERFORM.</span></h1>
+  <p class="hero-sub">A complete guide to maximising health, testosterone, and performance through food. Built around your lifestyle — deer mince from hunting, Aldi staples, and a $100–120/week budget.</p>
+</div>
+
+<!-- FOODS -->
+<div id="sec-foods" class="section">
+  <div class="section-head"><h2>Foods Guide</h2></div>
+  <p class="section-sub">Everything you should be eating weekly — benefits, Aussie supermarket pricing, and why each food matters for hormones, recovery, and performance.</p>
+  <div class="tabs" id="ft">
+    <button class="tab-btn active" onclick="stab('f','essentials',this,'ft')">Essentials</button>
+    <button class="tab-btn" onclick="stab('f','beneficial',this,'ft')">Beneficial extras</button>
+    <button class="tab-btn" onclick="stab('f','liquids',this,'ft')">Liquids</button>
+    <button class="tab-btn" onclick="stab('f','supps',this,'ft')">Supplements</button>
+  </div>
+  <div id="f-essentials" class="tab-panel active"><div class="cards-grid" id="fg-essentials"></div></div>
+  <div id="f-beneficial" class="tab-panel"><div class="cards-grid" id="fg-beneficial"></div></div>
+  <div id="f-liquids" class="tab-panel"><div class="cards-grid" id="fg-liquids"></div></div>
+  <div id="f-supps" class="tab-panel"><div class="cards-grid" id="fg-supps"></div></div>
+</div>
+
+<!-- MEALS -->
+<div id="sec-meals" class="section hidden">
+  <div class="section-head"><h2>Meal Plan</h2></div>
+  <p class="section-sub">Freezer batch cooks, weekly fresh meals, and quick daily options — all built around your ingredients. New fish additions marked in green.</p>
+  <div class="tabs" id="mt">
+    <button class="tab-btn active" onclick="stab('m','freezer',this,'mt')">Freezer batch</button>
+    <button class="tab-btn" onclick="stab('m','weekly',this,'mt')">Weekly fresh</button>
+    <button class="tab-btn" onclick="stab('m','quick',this,'mt')">Quick daily</button>
+  </div>
+  <div id="m-freezer" class="tab-panel active">
+    <div class="sdiv"><span>Venison</span></div>
+    <div class="cards-grid" id="mg-fv"></div>
+    <div class="sdiv" style="margin-top:1rem"><span>Fish — new</span></div>
+    <div class="cards-grid" id="mg-ff"></div>
+    <div class="sdiv" style="margin-top:1rem"><span>Chicken + other</span></div>
+    <div class="cards-grid" id="mg-fo"></div>
+  </div>
+  <div id="m-weekly" class="tab-panel">
+    <div class="sdiv"><span>Fish + tuna — new</span></div>
+    <div class="cards-grid" id="mg-wf"></div>
+    <div class="sdiv" style="margin-top:1rem"><span>Venison + egg + other</span></div>
+    <div class="cards-grid" id="mg-wo"></div>
+  </div>
+  <div id="m-quick" class="tab-panel">
+    <div class="sdiv"><span>Fish + tuna — new</span></div>
+    <div class="cards-grid" id="mg-qf"></div>
+    <div class="sdiv" style="margin-top:1rem"><span>Other staples</span></div>
+    <div class="cards-grid" id="mg-qo"></div>
+  </div>
+</div>
+
+<!-- SHOPPING -->
+<div id="sec-shopping" class="section hidden">
+  <div class="section-head"><h2>Shopping List</h2></div>
+  <p class="section-sub">Weekly shop targeting $100–120. Tick items off as you go — budget tracker updates live.</p>
+  <div class="bstrip" id="bstrip"></div>
+  <div class="prog-wrap">
+    <div class="prog-lbls"><span>Budget tracker</span><span id="ptxt"></span></div>
+    <div class="prog-track"><div class="prog-bar" id="pbar"></div></div>
+  </div>
+  <div class="tabs" id="sht" style="margin-bottom:.5rem">
+    <button class="tab-btn active" onclick="stab('sh','weekly',this,'sht')">Weekly shop</button>
+    <button class="tab-btn" onclick="stab('sh','pantry',this,'sht')">Pantry top-ups</button>
+    <button class="tab-btn" onclick="stab('sh','supps',this,'sht')">Supplements (monthly)</button>
+  </div>
+  <div class="shopctrl">
+    <button class="sf active" onclick="fshop('all',this)">All</button>
+    <button class="sf" onclick="fshop('aldi',this)">Aldi first</button>
+    <button class="sf" onclick="fshop('coles',this)">Coles/Woolies</button>
+    <button class="sf" onclick="fshop('cw',this)">Chemist W.</button>
+    <button class="clrbtn" onclick="clrAll()">Uncheck all</button>
+  </div>
+  <div id="sh-weekly" class="tab-panel active"><div id="sl-weekly"></div></div>
+  <div id="sh-pantry" class="tab-panel">
+    <p class="pnote">These don't need buying every week — most last 2–6 weeks. Budget ~$15–20 extra on weeks you top up. Only buy what you're running low on.</p>
+    <div id="sl-pantry"></div>
+  </div>
+  <div id="sh-supps" class="tab-panel">
+    <p class="pnote">One-off or monthly costs — not part of your weekly $100–120. Buy once, they last 1–3 months. Start with creatine and magnesium.</p>
+    <div id="sl-supps"></div>
+  </div>
+</div>
+
+<footer>
+  <p class="ft">Built for you — 20yo, active, hunter. Melbourne VIC. Prices based on Aldi / Coles / Woolies 2025.</p>
+  <div class="fl">FUEL</div>
+</footer>
+
+<script>
+// ===== DATA =====
+const FD = {
+  essentials:[
+    {name:"Deer mince (venison)",cost:"free",cl:"~$0 — you hunt it",st:"Your freezer",d:"Exceptionally lean red meat — higher protein than beef, very low fat, loaded with zinc, iron, B12, and creatine. Wild game has better omega-3 ratios than farmed beef. Zero food cost, zero hormones, zero antibiotics.",tags:["free","testosterone","zinc","iron","muscle","hunter"]},
+    {name:"Eggs (free range)",cost:"cheap",cl:"~$4.50–6 / dozen",st:"Aldi ~$4.50 | Coles/Woolies ~$5.50–6.50",d:"Complete protein with all essential amino acids. Egg yolks are a top dietary source of cholesterol — the direct precursor to testosterone. Rich in choline, vitamin D, and B12.",tags:["testosterone","muscle","brain"]},
+    {name:"Rolled oats",cost:"cheap",cl:"~$1.60–2.50 / kg",st:"Aldi ~$1.60/kg | Coles/Woolies ~$2–2.50/kg",d:"Slow-release carbohydrates for sustained energy during runs and gym sessions. Contains avenacosides which may support free testosterone. High fibre and beta-glucan for gut health.",tags:["energy","testosterone","gut health"]},
+    {name:"Extra virgin olive oil",cost:"mid",cl:"~$7–12 / 750ml",st:"Aldi ~$7 | Coles/Woolies ~$9–12",d:"Oleic acid directly linked to increased testosterone in studies. Potent anti-inflammatory. Use as your primary cooking fat — replace all seed oils.",tags:["testosterone","anti-inflammatory","heart"]},
+    {name:"White or brown rice",cost:"cheap",cl:"~$1.50–2.50 / kg",st:"Aldi ~$1.50/kg | Coles/Woolies ~$2–2.50/kg",d:"Clean digestible carbs for fuelling workouts and replenishing glycogen post-run. White rice is ideal post-workout. Brown adds more fibre and minerals.",tags:["energy","recovery","carbs"]},
+    {name:"Spinach / baby spinach",cost:"cheap",cl:"~$3–4 / bag",st:"Aldi ~$2.99 | Coles/Woolies ~$3.50–4",d:"High in magnesium — critical for testosterone and sleep quality. Nitrates improve blood flow and exercise endurance. Iron and folate for energy.",tags:["testosterone","magnesium","performance"]},
+    {name:"Salmon fillets",cost:"mid",cl:"~$13–28 / kg",st:"Aldi frozen ~$13–16/kg | Coles/Woolies fresh ~$24–28/kg",d:"Best dietary source of omega-3 (EPA & DHA) — reduces inflammation, supports testosterone, brain health and mood. Also high in vitamin D and protein.",tags:["omega-3","testosterone","brain","recovery"]},
+    {name:"Chicken thighs (skin-on)",cost:"cheap",cl:"~$6–10 / kg",st:"Aldi ~$6/kg | Coles/Woolies ~$8–10/kg",d:"Higher protein, more zinc and fat than breast — more nutrient-dense and cheaper. Great for batch meal prep.",tags:["protein","muscle","budget"]},
+    {name:"Bananas",cost:"cheap",cl:"~$2.50–3.50 / kg",st:"Coles/Woolies ~$2.50–3.50/kg",d:"Contain bromelain which may blunt exercise-induced testosterone decline. Natural sugars for quick energy. Rich in potassium and B6 for neurotransmitter production.",tags:["testosterone","energy","recovery"]},
+    {name:"Full fat Greek yoghurt",cost:"mid",cl:"~$3.99–7 / kg",st:"Aldi ~$3.99/500g | Coles/Woolies ~$5.50–7/kg",d:"Excellent casein + whey protein blend, probiotics for gut health, calcium and vitamin D. Full fat provides dietary fat for hormone production.",tags:["protein","gut health","hormones"]},
+    {name:"Avocado",cost:"mid",cl:"~$1.50–2.50 each",st:"Coles/Woolies ~$1.50–2.50 (seasonal)",d:"Monounsaturated fats directly linked to testosterone synthesis. Rich in potassium, vitamin K and B5. Helps absorb fat-soluble vitamins from other foods.",tags:["testosterone","healthy fats","vitamins"]},
+    {name:"Frozen mixed berries",cost:"cheap",cl:"~$4.99–7 / 500g",st:"Aldi ~$4.99/500g | Coles/Woolies ~$5.50–7/500g",d:"High antioxidants reduce oxidative stress — a direct driver of low testosterone — and post-workout inflammation. Nutritionally identical to fresh, far cheaper.",tags:["antioxidants","testosterone","gut health"]},
+    {name:"Sweet potato",cost:"cheap",cl:"~$3–4 / kg",st:"Coles/Woolies ~$3–4/kg",d:"Rich in Vitamin A (important for testosterone production), potassium, fibre, and complex carbs. Lower GI than white potato — great pre-workout carb source.",tags:["testosterone","energy","vitamin A"]},
+    {name:"Mixed nuts (brazil, walnuts)",cost:"mid",cl:"~$10–18 / kg",st:"Aldi ~$10–12/kg | Coles/Woolies ~$14–18/kg",d:"1–2 brazil nuts daily covers your entire selenium requirement (essential for testosterone). Walnuts add omega-3s. Never more than 2 brazil nuts daily.",tags:["testosterone","selenium","healthy fats"]},
+  ],
+  beneficial:[
+    {name:"Beetroot (fresh)",cost:"cheap",cl:"~$3–4 / bunch",st:"Coles/Woolies ~$3–4/bunch",d:"Dietary nitrates convert to nitric oxide — improves blood flow, endurance, and running performance measurably. Roast a bunch Sunday and eat through the week.",tags:["performance","blood flow","nitrates"]},
+    {name:"Canned sardines (olive oil)",cost:"cheap",cl:"~$1.79–2.50 / tin",st:"Aldi ~$1.79/tin | Coles/Woolies ~$2–2.50/tin",d:"One of the cheapest superfoods available. Omega-3s, vitamin D, calcium from the bones, B12, zinc, and selenium — nearly everything for testosterone in one tin.",tags:["omega-3","testosterone","vitamin D","budget"]},
+    {name:"Garlic (fresh bulbs)",cost:"cheap",cl:"~$2–3 / bag of bulbs",st:"Coles/Woolies ~$2–3 for a bag",d:"Allicin has been shown to boost testosterone while reducing cortisol. Powerful anti-inflammatory and immune support. Cheap, lasts weeks.",tags:["testosterone","cortisol","immune"]},
+    {name:"Canned oysters",cost:"cheap",cl:"~$3–4.50 / tin",st:"Coles/Woolies ~$3–4.50/tin",d:"The highest dietary source of zinc in existence — critical for testosterone. Canned are a fraction of fresh price and nutritionally comparable. 1 tin per week is enough.",tags:["zinc","testosterone","budget"]},
+    {name:"Pomegranate",cost:"mid",cl:"~$3–5 each / $6–8 juice",st:"Fresh ~$3–5 | juice ~$6–8/bottle",d:"A well-cited study showed pomegranate juice increased testosterone by ~24% on average. High antioxidants and nitrates for blood flow.",tags:["testosterone","antioxidants","blood flow"]},
+    {name:"Ginger (fresh root)",cost:"cheap",cl:"~$2–3 / 200g",st:"Coles/Woolies ~$2–3 for a decent root",d:"Clinical studies show ginger can increase testosterone by ~17% and supports LH production. Anti-inflammatory and good for digestion.",tags:["testosterone","anti-inflammatory","digestion"]},
+    {name:"Dark chocolate (85%+)",cost:"mid",cl:"~$2.99–5 / bar",st:"Aldi ~$2.99 | Coles/Woolies ~$4–5",d:"Rich in magnesium, cortisol-lowering flavonoids, and healthy fats. A couple of squares daily supports mood and cardiovascular health.",tags:["magnesium","mood","heart"]},
+    {name:"Chicken or beef liver",cost:"cheap",cl:"~$5–7 / kg",st:"Coles/Woolies ~$5–7/kg",d:"The most nutrient-dense food on earth — vitamin A, B12, folate, iron, copper and CoQ10. Eat 100–150g once or twice a week maximum.",tags:["vitamin A","B12","iron","testosterone"]},
+    {name:"Fermented foods (kimchi/kefir)",cost:"mid",cl:"~$5–8 / jar",st:"Woolies/Coles health aisle ~$5–8/jar",d:"Diverse gut bacteria is linked to higher testosterone levels. Fermented foods feed beneficial gut microbes and reduce systemic inflammation.",tags:["gut health","testosterone","immune"]},
+    {name:"Broccoli / cruciferous veg",cost:"cheap",cl:"~$2–4 / head",st:"Fresh ~$3–4 | Frozen 500g ~$2.50",d:"Contains indole-3-carbinol which helps metabolise excess oestrogen — keeping your testosterone-to-oestrogen ratio optimal.",tags:["oestrogen balance","testosterone","vitamins"]},
+    {name:"Turmeric + black pepper",cost:"cheap",cl:"~$2.50–5 / jar",st:"Aldi ~$2.50–3 | Coles/Woolies ~$3–5",d:"Curcumin is a potent anti-inflammatory — black pepper increases its absorption by up to 2000%. Reduces muscle soreness significantly.",tags:["anti-inflammatory","recovery","antioxidant"]},
+  ],
+  liquids:[
+    {name:"Water (2.5–4L daily)",cost:"free",cl:"Tap — free",st:"Melbourne tap water is clean",d:"Dehydration of just 2% impairs strength, endurance, and cognition. Non-negotiable. Everything else on this list is secondary to adequate hydration.",tags:["hydration","performance","essential"]},
+    {name:"Full cream milk",cost:"cheap",cl:"~$1.50–2.20 / L",st:"Aldi ~$1.50/L | Coles/Woolies ~$1.90–2.20/L",d:"Excellent post-workout drink — combines fast whey protein, slow casein, carbs, fats, calcium and vitamin D. Full cream outperforms skim for muscle building.",tags:["protein","recovery","hormones"]},
+    {name:"Coffee (black)",cost:"mid",cl:"~$6–15 / 250g bag",st:"Aldi ~$6–8 | Coles/Woolies ~$8–15",d:"Caffeine improves endurance, strength output, and fat oxidation by 10–12%. Pre-workout coffee is one of the most proven ergogenic aids. Also antioxidant-rich.",tags:["performance","energy","fat burn"]},
+    {name:"Green tea",cost:"cheap",cl:"~$3.50–8 / box",st:"Aldi ~$3.50 | Coles/Woolies ~$4–8/box",d:"L-theanine + caffeine gives smooth calm focus without coffee jitters. EGCG antioxidants reduce inflammation and support metabolism.",tags:["focus","antioxidants","metabolism"]},
+    {name:"Deer bone broth (DIY)",cost:"free",cl:"Free from deer bones",st:"Coles/Woolies bought ~$5–8 | DIY free",d:"Rich in collagen, glycine, and minerals. Supports joint health, gut lining, and connective tissue — critical when running regularly. Make your own from deer bones.",tags:["joints","gut health","recovery","hunter"]},
+    {name:"Beetroot juice",cost:"mid",cl:"~$5–8 / bottle",st:"Woolies ~$5–8/bottle",d:"Concentrated nitrates — 500ml 2–3 hours before long runs or hard sessions measurably boosts endurance performance.",tags:["performance","nitrates","endurance"]},
+    {name:"Tart cherry juice",cost:"pricey",cl:"~$8–12 / bottle",st:"Woolies ~$8–12/bottle",d:"High in melatonin and anti-inflammatory anthocyanins. Shown to improve sleep quality and reduce muscle soreness after hard sessions. Take at night.",tags:["recovery","sleep","anti-inflammatory"]},
+  ],
+  supps:[
+    {name:"Creatine monohydrate",cost:"cheap",cl:"~$25–35 / 500g (~3 months)",st:"Chemist Warehouse ~$25–35/500g",d:"The most researched supplement in existence. Increases ATP regeneration — improves strength and power by 5–15%. Also benefits brain function and mood. 3–5g daily.",tags:["strength","performance","brain","essential"]},
+    {name:"Magnesium glycinate",cost:"cheap",cl:"~$20–30 / month",st:"Chemist Warehouse ~$20–30/month",d:"Over 50% of Australians don't hit RDI. Essential for testosterone synthesis, 300+ enzyme reactions, and deep sleep. Glycinate form absorbs best. 300–400mg before bed.",tags:["testosterone","sleep","muscle","essential"]},
+    {name:"Vitamin D3 + K2",cost:"cheap",cl:"~$15–25 / month",st:"Chemist Warehouse ~$15–25/month",d:"Even in sunny Australia, indoor time causes insufficiency. Deficiency directly lowers testosterone, immunity, and mood. K2 directs calcium to bones. 2,000–5,000 IU D3 daily.",tags:["testosterone","immunity","bone health","essential"]},
+    {name:"Ashwagandha (KSM-66)",cost:"mid",cl:"~$25–40 / month",st:"Chemist Warehouse or iHerb ~$25–40/month",d:"Multiple clinical trials show 10–22% testosterone increase and significant cortisol reduction. Also improves VO2 max, sleep quality, and stress resilience. 300–600mg daily.",tags:["testosterone","cortisol","performance","sleep"]},
+    {name:"Omega-3 fish oil",cost:"mid",cl:"~$20–30 / month",st:"Chemist Warehouse ~$20–30/month",d:"Only if you don't eat fatty fish 3x+/week. EPA/DHA reduce inflammation, support testosterone and brain health. 1–2g combined EPA+DHA daily.",tags:["testosterone","inflammation","brain","recovery"]},
+    {name:"Zinc (conditional)",cost:"cheap",cl:"~$8–12 / month",st:"Chemist Warehouse ~$8–12/month",d:"With deer mince regularly, you may already be covered. Only supplement if going weeks without red meat or shellfish. 15–25mg daily with food.",tags:["testosterone","immune","conditional"]},
+  ]
+};
+
+const MD = {
+  fv:[
+    {name:"Venison bolognese",b:["freeze","bulk","post"],d:"The ultimate bulk cook. Makes 10–12 serves, freezes perfectly. Eat on rice, pasta, or sweet potato.",i:"Deer mince · crushed tomatoes · garlic · onion · carrot · celery · olive oil · stock · turmeric",tip:"Blend 100g chicken liver into the sauce — it disappears and adds a massive nutrient boost."},
+    {name:"Venison chilli con carne",b:["freeze","bulk","post"],d:"High protein, high fibre, loaded with zinc and antioxidants. Eat with rice or in a wrap. Freezes brilliantly.",i:"Deer mince · kidney beans · crushed tomatoes · garlic · capsicum · cumin · paprika · olive oil · dark chocolate",tip:"A small square of 85% dark chocolate stirred in at the end adds richness and a magnesium hit."},
+    {name:"Venison sweet potato cottage pie",b:["freeze","bulk","post"],d:"Deer mince base topped with mashed sweet potato instead of regular potato — lower GI, more vitamin A.",i:"Deer mince · sweet potato · spinach · garlic · onion · peas · stock · olive oil",tip:"Use foil trays — make 2–3 pies at once. Slice into portions and freeze wrapped in baking paper."},
+    {name:"Venison meatballs in tomato sauce",b:["freeze","bulk"],d:"Make 40–50 meatballs in one session, freeze in sauce. Pull out a portion any night over rice or pasta.",i:"Deer mince · egg · oats (binder) · garlic · parsley · crushed tomatoes · olive oil · onion",tip:"Oats as binder adds fibre vs breadcrumbs. Freeze in the sauce so they don't dry out."},
+  ],
+  ff:[
+    {name:"Tuna + sweet potato fishcakes",b:["freeze","bulk","post"],n:true,d:"Canned tuna and mashed sweet potato formed into patties, pan-fried in olive oil. Cheap, high protein, delicious. Make 20–24 at once.",i:"Canned tuna (olive oil) · sweet potato · egg · garlic · parsley · oats · olive oil · lemon",tip:"Freeze uncooked on a tray then bag. Fry from frozen — 4 mins each side."},
+    {name:"Salmon + lentil fishcakes",b:["freeze","bulk","post"],n:true,d:"Canned or fresh salmon with red lentils. More filling and nutrient-dense. Rotate with the tuna version.",i:"Canned or fresh salmon · red lentils (cooked) · egg · garlic · spinach · cumin · olive oil · lemon",tip:"Lentils add plant protein, iron, and fibre — and act as a natural binder."},
+    {name:"Tuna + vegetable pasta bake",b:["freeze","bulk"],n:true,d:"Large baking dish — pasta, tuna, vegetables, yoghurt-based sauce. Portion and freeze. Great post-gym.",i:"Canned tuna · pasta · broccoli · spinach · crushed tomatoes · Greek yoghurt · garlic · olive oil · cheese",tip:"Use Greek yoghurt instead of cream in the sauce — adds protein and cuts the fat."},
+    {name:"Sardine + tomato rice bake",b:["freeze","bulk"],n:true,d:"Canned sardines baked into seasoned rice with tomatoes and spinach. Soft bones dissolve and add calcium.",i:"Canned sardines · rice · crushed tomatoes · spinach · garlic · onion · olive oil · turmeric · lemon",tip:"Stir sardines through so bones break up — they're soft and add calcium. You won't notice them."},
+  ],
+  fo:[
+    {name:"Chicken thigh + sweet potato curry",b:["freeze","bulk","post"],d:"Bone-in thighs make deeper flavour — collagen from the bones adds joint-supporting compounds to the sauce.",i:"Chicken thighs · sweet potato · spinach · coconut milk · garlic · ginger · turmeric · cumin · olive oil",tip:"Debone after cooking for easier portioning. Add yoghurt per serve when eating, not in the freeze batch."},
+    {name:"Deer bone broth",b:["freeze","bulk"],d:"Roast your deer bones and simmer 12–24 hours. Collagen, glycine, and minerals for near-zero cost.",i:"Deer bones (roasted) · apple cider vinegar · onion · garlic · carrot · celery · peppercorns · bay leaves",tip:"Freeze in 200ml portions or ice cube trays. Drop into soups, stews, or drink straight before bed."},
+    {name:"Oat + banana bliss balls",b:["freeze","pre"],d:"No-bake energy balls that freeze perfectly. Grab pre-run or pre-gym for a natural carb and protein hit.",i:"Rolled oats · banana · peanut butter · dark chocolate chips · honey · walnuts",tip:"Make 30–40 at once. Freeze on a tray first then bag. Defrost in 5 mins before training."},
+  ],
+  wf:[
+    {name:"Tuna rice bowls",b:["weekly","post"],n:true,d:"The simplest high-protein meal — canned tuna over rice with avocado, spinach, and olive oil. 5 minutes if rice is precooked.",i:"Canned tuna (olive oil) · rice · avocado · spinach · lemon · olive oil · soy sauce · sesame seeds",tip:"Keep a few tins in the pantry always. This is your 'no time' meal."},
+    {name:"Tuna + avocado stuffed sweet potato",b:["weekly","post"],n:true,d:"Bake sweet potatoes at the start of the week, stuff with tuna-avocado mix. High carb, protein, and healthy fat.",i:"Sweet potato · canned tuna · avocado · Greek yoghurt · garlic · lemon · spinach · red onion",tip:"Bake 4–5 sweet potatoes Sunday. The tuna-avo mix takes 2 minutes."},
+    {name:"Salmon + beetroot + spinach salad",b:["weekly","pre"],n:true,d:"Performance salad — nitrates from beetroot, omega-3s from salmon, iron from spinach. Roast beetroot Sunday.",i:"Salmon (fresh or canned) · roasted beetroot · spinach · avocado · walnuts · olive oil · pomegranate seeds",tip:"Eat 60–90 mins before a long run. Nitrates + omega-3s is an excellent endurance combo."},
+    {name:"Tuna + egg pasta salad",b:["weekly"],n:true,d:"Cold pasta salad that keeps 4 days in the fridge. High protein, filling, travels well. Make a big batch Monday.",i:"Canned tuna · pasta · boiled eggs · spinach · cherry tomatoes · olive oil · lemon · garlic · dijon mustard",tip:"Dress with olive oil and lemon not mayo — cleaner, more anti-inflammatory, keeps better."},
+    {name:"Pan-fried salmon + rice + greens",b:["weekly","post"],n:true,d:"Skin-on fillet pan-fried in olive oil with garlic, served with rice and steamed broccoli. 15 minutes total.",i:"Salmon fillets (skin-on) · rice · broccoli or spinach · garlic · olive oil · lemon · turmeric",tip:"Press the skin down in the pan for the first 3 minutes — it crisps perfectly."},
+    {name:"Sardine + tomato bruschetta",b:["weekly"],n:true,d:"Canned sardines on sourdough with fresh tomato, garlic, and olive oil. Omega-3s, calcium, and zinc in minutes.",i:"Canned sardines · sourdough · cherry tomatoes · garlic · olive oil · fresh parsley · lemon · black pepper",tip:"Mash the sardines — the bones are soft and add calcium. Mix with diced tomato."},
+  ],
+  wo:[
+    {name:"Overnight oats (5 jars)",b:["weekly"],d:"5 minutes prep Sunday night. One jar per morning all week. The ultimate no-effort breakfast.",i:"Rolled oats · Greek yoghurt · milk · frozen berries · banana · walnuts · honey",tip:"Add a brazil nut each morning for selenium. Berries defrost perfectly overnight."},
+    {name:"Venison + egg fried rice",b:["weekly","post"],d:"Perfect for leftover rice and deer mince. High protein, high carb, under 10 minutes.",i:"Deer mince · cooked day-old rice · eggs · garlic · ginger · soy sauce · spinach · olive oil",tip:"Day-old rice fries better — less moisture. Crack eggs directly in and scramble through."},
+    {name:"Egg scramble with spinach + garlic",b:["weekly","post"],d:"4–5 whole eggs scrambled low and slow with wilted spinach and garlic. Add leftover venison or salmon.",i:"Whole eggs · spinach · garlic · olive oil · turmeric · black pepper · optional: venison or salmon",tip:"Low and slow — pull off heat just before fully set. Olive oil + egg yolk is a testosterone combo."},
+    {name:"Beetroot + pomegranate salad",b:["weekly","pre"],d:"Nitrate and antioxidant-loaded pre-run meal. Roast beetroot Sunday, build daily.",i:"Roasted beetroot · pomegranate seeds · spinach · walnuts · avocado · olive oil · apple cider vinegar",tip:"Eat 60–90 mins before a long run or hard session."},
+  ],
+  qf:[
+    {name:"Tuna + avocado rice cakes",b:["weekly"],n:true,d:"Open a tin, mash with avocado and lemon, pile on rice cakes. 2 minutes. Protein, healthy fat, selenium from tuna.",i:"Canned tuna · avocado · lemon · black pepper · rice cakes",tip:"Buy tuna in olive oil not brine — better omega-3 ratio and the oil is usable as a dressing."},
+    {name:"Tuna + Greek yoghurt wrap",b:["weekly","post"],n:true,d:"Mix tuna with yoghurt instead of mayo — more protein, cleaner fats. Wrap with spinach and avocado. 3 minutes.",i:"Canned tuna · Greek yoghurt · spinach · avocado · wholegrain wrap · lemon · garlic powder",tip:"Yoghurt tuna mix keeps in the fridge 2 days — make a big mix at the start of the week."},
+    {name:"Sardines straight from the tin",b:["weekly"],n:true,d:"Open, eat. Sardines in olive oil over rice cakes or sourdough with a squeeze of lemon. Fastest real-food snack.",i:"Canned sardines in olive oil · rice cakes or sourdough · lemon · black pepper",tip:"Keep a tin in your gym bag. Shelf-stable — the best real-food post-session snack with no fridge needed."},
+    {name:"Smoked salmon + egg scramble",b:["post"],n:true,d:"Smoked salmon folded into scrambled eggs with spinach. High omega-3, complete protein. 8 minutes.",i:"Smoked salmon · eggs · spinach · olive oil · lemon · black pepper · optional: avocado",tip:"Coles/Woolies smoked salmon offcut packs ~$5–6 are nutritionally identical to the neat slices."},
+  ],
+  qo:[
+    {name:"Pre-run banana + nut butter",b:["pre"],d:"Banana with almond or peanut butter 30–40 minutes before a run. Enough carbs and fat without feeling heavy.",i:"Banana · almond or peanut butter",tip:"Add a black coffee at the same time — caffeine + banana is a well-studied pre-endurance combo."},
+    {name:"Post-gym smoothie",b:["post"],d:"Fast protein when you don't feel like a full meal. Whole milk beats water for post-workout muscle building.",i:"Whole milk · Greek yoghurt · banana · frozen berries · rolled oats · optional: whey protein",tip:"Milk + yoghurt gives you both fast whey and slow casein — better than whey protein alone."},
+    {name:"Brazil nut + dark chocolate",b:["weekly"],d:"1–2 brazil nuts with 2 squares of 85% dark chocolate. Full daily selenium plus magnesium. 10 seconds.",i:"Brazil nuts (1–2 only) · 85% dark chocolate",tip:"Never more than 2 brazil nuts daily — selenium toxicity is real at high doses."},
+    {name:"Ginger + turmeric tea",b:["weekly"],d:"Grate fresh ginger and turmeric into hot water with honey and black pepper. 3 minutes.",i:"Fresh ginger · turmeric · honey · black pepper · hot water · lemon",tip:"Black pepper is essential — activates curcumin absorption by up to 2000%."},
+    {name:"Batch boiled eggs",b:["weekly"],d:"Boil 6–8 eggs Sunday, keep all week in the fridge. Perfect grab-and-go protein.",i:"Eggs · optional: avocado, rice cakes",tip:"2 eggs + half an avocado is a near-perfect snack macro profile for hormone support."},
+    {name:"Bone broth before bed",b:["weekly"],d:"Heat a cup of deer bone broth before bed. Glycine promotes deeper sleep.",i:"Deer bone broth · salt · optional: ginger",tip:"Take your magnesium glycinate at the same time — bone broth + magnesium is an excellent sleep combo."},
+  ],
+};
+
+const SD = {
+  weekly:[
+    {cat:"Produce",items:[
+      {n:"Bananas",qty:"1.5 kg",c:5,s:"any"},
+      {n:"Spinach / baby spinach",qty:"2 bags",c:6,s:"any"},
+      {n:"Sweet potato",qty:"1.5 kg",c:5,s:"any"},
+      {n:"Broccoli",qty:"1–2 heads",c:5,s:"any"},
+      {n:"Avocados",qty:"3–4",c:7,s:"any"},
+      {n:"Garlic + ginger",qty:"1 bulb + root",c:3,s:"any"},
+      {n:"Lemons",qty:"4",c:3,s:"any"},
+    ]},
+    {cat:"Protein",items:[
+      {n:"Eggs (free range, 12 pack)",qty:"1 dozen",c:5,s:"aldi",note:"Aldi ~$4.50, Coles ~$5.50"},
+      {n:"Chicken thighs",qty:"1.2 kg",c:8,s:"aldi",note:"Aldi ~$6–7/kg"},
+      {n:"Canned tuna in olive oil",qty:"5–6 tins",c:10,s:"aldi",note:"Skipjack/light tuna — lower mercury"},
+      {n:"Canned sardines in olive oil",qty:"3–4 tins",c:7,s:"aldi"},
+      {n:"Full fat Greek yoghurt",qty:"500g–1kg",c:5,s:"aldi"},
+      {n:"Full cream milk",qty:"2 L",c:4,s:"aldi"},
+    ]},
+    {cat:"Grains + carbs",items:[
+      {n:"Rolled oats",qty:"500g–1kg",c:2,s:"aldi",note:"Aldi 1kg ~$1.60"},
+      {n:"White rice",qty:"1 kg",c:2,s:"aldi"},
+      {n:"Wholegrain wraps or sourdough",qty:"1 pack/loaf",c:5,s:"any"},
+    ]},
+    {cat:"Frozen",items:[
+      {n:"Frozen mixed berries",qty:"500g",c:5,s:"aldi"},
+    ]},
+    {cat:"Weekly extras (rotate)",items:[
+      {n:"Beetroot (fresh)",qty:"1 bunch",c:4,s:"any",note:"Roast Sunday, use all week"},
+      {n:"Canned oysters",qty:"1–2 tins",c:5,s:"coles",note:"1–2x per week is enough for zinc"},
+      {n:"Salmon or smoked salmon offcuts",qty:"300–400g",c:7,s:"coles",note:"Aldi frozen bag works too"},
+    ]},
+  ],
+  pantry:[
+    {cat:"Oils + condiments",items:[
+      {n:"Extra virgin olive oil (750ml)",qty:"1 bottle",c:8,s:"aldi"},
+      {n:"Soy sauce",qty:"bottle",c:3,s:"any"},
+      {n:"Honey",qty:"jar",c:5,s:"any"},
+      {n:"Almond / peanut butter",qty:"jar",c:6,s:"aldi"},
+      {n:"Apple cider vinegar",qty:"bottle",c:4,s:"any"},
+      {n:"Coconut milk (canned)",qty:"2 tins",c:4,s:"any"},
+      {n:"Crushed tomatoes (canned)",qty:"4 tins",c:5,s:"aldi"},
+      {n:"Chicken stock",qty:"1 L carton",c:3,s:"any"},
+    ]},
+    {cat:"Spices (buy once, last months)",items:[
+      {n:"Turmeric + black pepper",qty:"jars",c:4,s:"aldi"},
+      {n:"Cumin + smoked paprika",qty:"jars",c:4,s:"aldi"},
+      {n:"Coriander + cinnamon",qty:"jars",c:4,s:"aldi"},
+    ]},
+    {cat:"Snacks (top up monthly)",items:[
+      {n:"Brazil nuts (small bag)",qty:"200g",c:5,s:"any"},
+      {n:"Mixed walnuts + almonds",qty:"500g",c:10,s:"aldi"},
+      {n:"Dark chocolate 85%+",qty:"2 bars",c:6,s:"aldi"},
+      {n:"Chia seeds",qty:"500g",c:5,s:"any"},
+    ]},
+    {cat:"Drinks",items:[
+      {n:"Coffee (Aldi Expressi or similar)",qty:"250g",c:7,s:"aldi"},
+      {n:"Green tea bags",qty:"box",c:4,s:"any"},
+    ]},
+  ],
+  supps:[
+    {cat:"Priority — buy first",items:[
+      {n:"Creatine monohydrate 500g",qty:"lasts ~3 months",c:30,s:"cw",note:"~$10/month ongoing"},
+      {n:"Magnesium glycinate 120 caps",qty:"lasts ~2–3 months",c:25,s:"cw",note:"~$10/month ongoing"},
+      {n:"Vitamin D3 + K2",qty:"lasts 2–3 months",c:20,s:"cw",note:"~$8/month ongoing"},
+    ]},
+    {cat:"Add when budget allows",items:[
+      {n:"Ashwagandha KSM-66",qty:"lasts ~1 month",c:35,s:"cw"},
+      {n:"Omega-3 fish oil",qty:"lasts ~1–2 months",c:25,s:"cw"},
+    ]},
+  ],
+};
+
+// ===== RENDER =====
+function renderFoods(){
+  Object.keys(FD).forEach(k=>{
+    document.getElementById('fg-'+k).innerHTML=FD[k].map(item=>{
+      const cc='c-'+item.cost;
+      const tg=item.tags.map(t=>`<span class="tag${(t==='hunter'||t==='free')?' ht':''}">${t}</span>`).join('');
+      return`<div class="card"><div class="card-top"><span class="card-name">${item.name}</span><span class="cpill ${cc}">${item.cl}</span></div><div class="card-store">${item.st}</div><div class="card-desc">${item.d}</div><div class="tags">${tg}</div></div>`;
+    }).join('');
+  });
+}
+
+const BL={freeze:'mb-freeze',bulk:'mb-bulk',post:'mb-post',pre:'mb-pre',weekly:'mb-weekly'};
+const LL={freeze:'freezer',bulk:'bulk cook',post:'post-workout',pre:'pre-workout',weekly:'weekly'};
+function renderMeals(){
+  Object.keys(MD).forEach(k=>{
+    document.getElementById('mg-'+k).innerHTML=MD[k].map(item=>{
+      const nb=item.n?'<span class="mb mb-new">new</span>':'';
+      const bs=item.b.map(b=>`<span class="mb ${BL[b]}">${LL[b]}</span>`).join('');
+      return`<div class="meal-card${item.n?' isnew':''}"><div class="meal-top"><span class="meal-name">${item.name}</span><div class="mbadges">${nb}${bs}</div></div><div class="meal-desc">${item.d}</div><div class="meal-ing"><b>Ingredients:</b> ${item.i}</div><div class="meal-tip">${item.tip}</div></div>`;
+    }).join('');
+  });
+}
+
+let chk={},sfilt='all';
+function wkTotal(){return SD.weekly.reduce((a,c)=>a+c.items.reduce((b,i)=>b+i.c,0),0)}
+function chkTotal(){let t=0;SD.weekly.forEach(c=>c.items.forEach(i=>{if(chk[i.n])t+=i.c}));return t}
+function updBudget(){
+  const tot=wkTotal(),done=chkTotal(),rem=tot-done,pct=Math.round(done/120*100);
+  document.getElementById('bstrip').innerHTML=`<div class="bc"><div class="bc-l">Weekly total</div><div class="bc-v">~$${tot}</div></div><div class="bc"><div class="bc-l">In trolley</div><div class="bc-v">$${done}</div></div><div class="bc"><div class="bc-l">Still to add</div><div class="bc-v">$${rem}</div></div><div class="bc"><div class="bc-l">Budget ($120)</div><div class="bc-v">${tot<=120?'On track':'Tight'}</div></div>`;
+  const bar=document.getElementById('pbar');
+  bar.style.width=Math.min(pct,100)+'%';
+  bar.className='prog-bar'+(pct>100?' over':pct>80?' warn':'');
+  document.getElementById('ptxt').textContent=`$${done} ticked / $120 budget`;
+}
+function togItem(n){
+  chk[n]=!chk[n];
+  const k=n.replace(/[^a-zA-Z0-9]/g,'_');
+  const c=document.getElementById('c_'+k),nm=document.getElementById('n_'+k);
+  if(c)c.className='schk'+(chk[n]?' done':'');
+  if(nm)nm.className='sname'+(chk[n]?' done':'');
+  updBudget();
+}
+function clrAll(){chk={};document.querySelectorAll('.schk').forEach(e=>e.className='schk');document.querySelectorAll('.sname').forEach(e=>e.className='sname');updBudget()}
+function fshop(f,btn){sfilt=f;document.querySelectorAll('.sf').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderShop()}
+const SL={aldi:'ss-a',coles:'ss-c',woolies:'ss-c',any:'ss-n',cw:'ss-w'};
+const SN={aldi:'Aldi',coles:'Coles/W',woolies:'Woolies',any:'Any',cw:'Chemist W'};
+function renderShop(){
+  ['weekly','pantry','supps'].forEach(tab=>{
+    const con=document.getElementById('sl-'+tab);
+    if(!con)return;
+    con.innerHTML='';
+    SD[tab].forEach(cat=>{
+      const vis=cat.items.filter(i=>{
+        if(sfilt==='all')return true;
+        if(sfilt==='aldi')return i.s==='aldi'||i.s==='any';
+        if(sfilt==='coles')return i.s==='coles'||i.s==='woolies';
+        if(sfilt==='cw')return i.s==='cw';
+        return true;
+      });
+      if(!vis.length)return;
+      const d=document.createElement('div');
+      d.innerHTML=`<div class="scat"><span>${cat.cat}</span><span>~$${vis.reduce((a,i)=>a+i.c,0)}</span></div>`;
+      vis.forEach(item=>{
+        const k=item.n.replace(/[^a-zA-Z0-9]/g,'_');
+        const row=document.createElement('div');
+        row.className='srow';row.onclick=()=>togItem(item.n);
+        row.innerHTML=`<div class="schk${chk[item.n]?' done':''}" id="c_${k}"></div><span class="sname${chk[item.n]?' done':''}" id="n_${k}">${item.n}</span><span class="sstag ${SL[item.s]||'ss-n'}">${SN[item.s]||'Any'}</span><span class="sqty">${item.qty}</span><span class="scost">~$${item.c}</span>`;
+        d.appendChild(row);
+        if(item.note){const nt=document.createElement('div');nt.className='snote';nt.textContent=item.note;d.appendChild(nt)}
+      });
+      con.appendChild(d);
+    });
+  });
+  updBudget();
+}
+
+// ===== TABS & NAV =====
+function stab(pfx,id,btn,tabsId){
+  document.querySelectorAll('#'+tabsId+' .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[id^="'+pfx+'-"]').forEach(p=>{if(p.classList.contains('tab-panel'))p.classList.remove('active')});
+  const t=document.getElementById(pfx+'-'+id);
+  if(t)t.classList.add('active');
+  if(pfx==='sh')renderShop();
+}
+function navTo(s,btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['foods','meals','shopping'].forEach(x=>{
+    const el=document.getElementById('sec-'+x);
+    if(el)el.classList.toggle('hidden',x!==s);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== INIT =====
+renderFoods();
+renderMeals();
+renderShop();
+</script>
+</body>
+</html>
